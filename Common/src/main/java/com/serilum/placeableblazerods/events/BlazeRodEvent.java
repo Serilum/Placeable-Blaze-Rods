@@ -57,7 +57,7 @@ public class BlazeRodEvent {
 			handstack.shrink(1);
 		}
 
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), defaultBlazeRodState.getSoundType().getPlaceSound(), SoundSource.NEUTRAL, 1.0F, 1.0F);
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), defaultBlazeRodState.getSounds(level).placeSound().orElseThrow(), SoundSource.NEUTRAL, 1.0F, 1.0F);
 		return InteractionResult.SUCCESS;
 	}
 }
