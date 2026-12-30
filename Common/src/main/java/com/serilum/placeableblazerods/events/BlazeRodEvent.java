@@ -10,8 +10,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DirectionalBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BlazeRodEvent {
@@ -32,7 +32,7 @@ public class BlazeRodEvent {
 
 		BlockPos placepos = pos.relative(direction);
 		BlockState targetstate = level.getBlockState(placepos);
-		if (!targetstate.getBlock().equals(Blocks.AIR)) {
+		if (!targetstate.isAir()) {
 			return InteractionResult.PASS;
 		}
 
@@ -57,7 +57,7 @@ public class BlazeRodEvent {
 			handstack.shrink(1);
 		}
 
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), defaultBlazeRodState.getSoundType().getPlaceSound(), SoundSource.NEUTRAL, 1.0F, 1.0F);
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundType.WOOD.getPlaceSound(), SoundSource.NEUTRAL, 1.0F, 1.0F);
 		return InteractionResult.SUCCESS;
 	}
 }
